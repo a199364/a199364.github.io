@@ -4,33 +4,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nie Wenhao | Mobile Programming Portfolio</title>
+<title>Nie Wenhao | Mobile Programming e-Portfolio</title>
+
 <style>
+* {
+    box-sizing: border-box;
+}
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #f4f7fb;
     color: #173c68;
+    line-height: 1.65;
 }
 header {
     background: #173c68;
     color: white;
     text-align: center;
-    padding: 45px 20px;
+    padding: 42px 20px;
 }
 header h1 {
-    margin: 0 0 12px;
+    margin: 0 0 10px;
+}
+header p {
+    margin: 6px 0;
 }
 nav {
     background: #2b9ed8;
-    padding: 15px;
+    padding: 14px;
     text-align: center;
 }
 nav a {
     color: white;
-    margin: 0 12px;
     text-decoration: none;
     font-weight: bold;
+    display: inline-block;
+    margin: 5px 12px;
 }
 main {
     max-width: 950px;
@@ -38,18 +47,21 @@ main {
     padding: 22px;
 }
 section {
-    margin: 26px 0;
+    margin: 30px 0;
+}
+h2 {
+    border-bottom: 3px solid #f2c317;
+    padding-bottom: 9px;
 }
 .card {
     background: white;
     padding: 24px;
-    margin: 16px 0;
+    margin: 17px 0;
     border-radius: 15px;
     box-shadow: 0 2px 10px #00000012;
 }
-h2 {
-    border-bottom: 3px solid #f2c317;
-    padding-bottom: 10px;
+.card h3 {
+    margin-top: 0;
 }
 a {
     color: #168bcc;
@@ -57,21 +69,67 @@ a {
 }
 .button {
     display: inline-block;
+    padding: 10px 16px;
+    margin: 7px 8px 7px 0;
+    border-radius: 9px;
     background: #2b9ed8;
     color: white;
-    padding: 10px 15px;
-    margin: 6px 6px 6px 0;
-    border-radius: 8px;
     text-decoration: none;
+    font-weight: bold;
+}
+.button:hover {
+    background: #173c68;
+}
+.button.github {
+    background: #173c68;
+}
+.tag {
+    display: inline-block;
+    padding: 4px 10px;
+    margin: 3px;
+    background: #e4f2fa;
+    border-radius: 20px;
+    font-size: 13px;
+}
+.note {
+    color: #66788b;
+    font-size: 14px;
+}
+.video {
+    margin-top: 14px;
+}
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+.image-gallery img {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid #e3e8ed;
 }
 footer {
     background: #173c68;
     color: white;
-    padding: 25px;
     text-align: center;
+    padding: 25px;
+}
+@media (max-width: 600px) {
+    main {
+        padding: 15px;
+    }
+    .card {
+        padding: 18px;
+    }
+    nav a {
+        margin: 5px 8px;
+    }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -87,156 +145,411 @@ footer {
     <a href="#labs">Labs</a>
     <a href="#projects">Projects</a>
     <a href="#reflection">Reflection</a>
+    <a href="#skills">Skills</a>
 </nav>
 
 <main>
 
+<!-- ABOUT ME -->
+
 <section id="about">
     <h2>About Me</h2>
+
     <div class="card">
-        <p>I am a student learning Android application
-        development using Kotlin and Jetpack Compose.</p>
-        <p>My learning goal is to build useful mobile
-        applications with databases, APIs and sensors.</p>
-        <p>My chosen theme is SDG 11. I developed
-        FTSM Navigator to help students find rooms
-        and access campus information.</p>
+        <p>
+            I am a student learning Android application
+            development using Kotlin and Jetpack Compose.
+        </p>
+
+        <p>
+            My learning goal is to develop mobile apps
+            that are useful and easy to use.
+        </p>
+
+        <p>
+            My chosen theme is SDG 11,
+            Sustainable Cities and Communities.
+            I developed FTSM Navigator to help
+            students find rooms and access campus information.
+        </p>
     </div>
 </section>
+
+<!-- LAB ASSIGNMENTS -->
 
 <section id="labs">
     <h2>Lab Assignments</h2>
 
+    <!-- LAB 1 -->
     <div class="card">
         <h3>Lab 1 - Basic Layout</h3>
-        <p>I learned how to create UI layouts
-        using Jetpack Compose.</p>
-        <p>Reflection: I learned how Row, Column
-        and Box work together.</p>
-        <p>Video: ADD_LAB1_YOUTUBE_LINK</p>
+
+        <p>
+            I created the basic interface of
+            FTSM Navigator using Jetpack Compose.
+        </p>
+
+        <p>
+            <strong>Reflection:</strong>
+            I learned how to use Row, Column,
+            Box and Text to build an Android UI.
+        </p>
+
+        <div class="video">
+            <a class="button"
+               href="https://youtu.be/L8piia68qHw"
+               target="_blank" rel="noopener noreferrer">
+                Watch Lab 1 VSR
+            </a>
+        </div>
     </div>
 
+    <!-- LAB 2 -->
     <div class="card">
         <h3>Lab 2 - Interaction and State</h3>
-        <p>I added input and search functionality.</p>
-        <p>Reflection: I learned how mutableStateOf
-        updates the screen when data changes.</p>
-        <p>Video: ADD_LAB2_YOUTUBE_LINK</p>
+
+        <p>
+            I added room search and user input
+            functionality to my application.
+        </p>
+
+        <p>
+            <strong>Reflection:</strong>
+            I learned how to use remember
+            and mutableStateOf to update the UI.
+        </p>
+
+        <div class="video">
+            <a class="button"
+               href="https://youtu.be/ERnkQbipQ9E"
+               target="_blank" rel="noopener noreferrer">
+                Watch Lab 2 VSR
+            </a>
+        </div>
     </div>
 
+    <!-- LAB 3 -->
     <div class="card">
         <h3>Lab 3 - Material Design</h3>
-        <p>I improved the app design with
-        Material 3 and animations.</p>
-        <p>Reflection: I learned how themes
-        and cards improve the user interface.</p>
-        <p>Video: ADD_LAB3_YOUTUBE_LINK</p>
+
+        <p>
+            I improved the design of my app
+            with Material Design 3, cards,
+            custom colors and animations.
+        </p>
+
+        <p>
+            <strong>Reflection:</strong>
+            I learned how themes and animations
+            can improve the user experience.
+        </p>
+
+        <div class="video">
+            <a class="button"
+               href="https://youtu.be/rEoZSoobbTk"
+               target="_blank" rel="noopener noreferrer">
+                Watch Lab 3 VSR
+            </a>
+        </div>
     </div>
 
+    <!-- LAB 4 -->
     <div class="card">
         <h3>Lab 4 - Navigation and ViewModel</h3>
-        <p>I created multiple screens
-        using Navigation Compose.</p>
-        <p>Reflection: I learned how ViewModel
-        manages data between screens.</p>
-        <p>Video: ADD_LAB4_YOUTUBE_LINK</p>
+
+        <p>
+            I developed multiple screens using
+            Navigation Compose and ViewModel.
+        </p>
+
+        <p>
+            <strong>Reflection:</strong>
+            I learned how to navigate between
+            screens and manage shared data.
+        </p>
+
+        <div class="video">
+            <a class="button"
+               href="https://youtu.be/z_kzwPM_GiE"
+               target="_blank" rel="noopener noreferrer">
+                Watch Lab 4 VSR
+            </a>
+        </div>
     </div>
 
+    <!-- LAB 5 -->
     <div class="card">
         <h3>Lab 5 - Room Database</h3>
-        <p>I added Room Database to save
-        room information locally.</p>
-        <p>Reflection: I learned about
-        Entity, DAO, Repository and persistent data.</p>
-        <p>Video: ADD_LAB5_YOUTUBE_LINK</p>
+
+        <p>
+            I integrated Room Database
+            to save room information locally.
+        </p>
+
+        <p>
+            I implemented RoomEntity, RoomDao,
+            RoomRepository and RoomViewModel.
+        </p>
+
+        <p>
+            <strong>Reflection:</strong>
+            I learned how to store data permanently
+            and inspect records using Database Inspector.
+        </p>
+
+        <div class="video">
+            <a class="button"
+               href="https://youtu.be/jrp8mzP_MMw"
+               target="_blank" rel="noopener noreferrer">
+                Watch Lab 5 VSR
+            </a>
+        </div>
     </div>
+
 </section>
+
+<!-- PROJECT SUBMISSIONS -->
 
 <section id="projects">
     <h2>Project Submissions</h2>
 
+    <!-- PROJECT 1 -->
     <div class="card">
         <h3>Project 1 - FTSM Navigator</h3>
-        <p><strong>SDG 11</strong></p>
-        <p>Problem: Students may have difficulty
-        finding rooms inside campus buildings.</p>
-        <p>Solution: An indoor map prototype
-        with room search, details and navigation.</p>
-        <p>I developed five screens using
-        Navigation Compose and ViewModel.</p>
-        <p>Reflection: I learned how to connect
-        multiple screens in one application.</p>
-        <p>Video: ADD_PROJECT1_YOUTUBE_LINK</p>
-        <p>GitHub: ADD_PROJECT1_GITHUB_LINK</p>
-    </div>
 
-    <div class="card">
-        <h3>Project 2 - FTSM Navigator</h3>
-        <p><strong>Advanced Data, APIs and Sensors</strong></p>
+        <span class="tag">SDG 11</span>
+        <span class="tag">Jetpack Compose</span>
+        <span class="tag">Navigation</span>
 
-        <p>Project 2 expands the original
-        application to seven screens.</p>
+        <h4>Problem Statement</h4>
+        <p>
+            Students may have difficulty finding
+            rooms inside FTSM buildings.
+        </p>
 
-        <p>New features include:</p>
+        <h4>Solution</h4>
+        <p>
+            I developed an indoor map prototype
+            that helps students search for rooms
+            and view room information.
+        </p>
+
+        <h4>Main Features</h4>
         <ul>
-            <li>Room Database for offline storage</li>
-            <li>Firebase Firestore for cloud storage</li>
-            <li>Open-Meteo REST API for live weather</li>
-            <li>Accelerometer for motion sensor data</li>
+            <li>Map Screen</li>
+            <li>Places Screen</li>
+            <li>Room Details Screen</li>
+            <li>Add Place Screen</li>
+            <li>Saved Places Screen</li>
         </ul>
 
-        <p>Reflection: I learned how to
-        combine local storage, cloud services,
-        internet data and hardware sensors.</p>
-
-        <p><strong>Project 2 Video:</strong></p>
-        <p>ADD_PROJECT2_YOUTUBE_LINK</p>
+        <p>
+            <strong>Reflection:</strong>
+            I learned how to connect multiple
+            screens and share data using ViewModel.
+        </p>
 
         <a class="button"
-        href="https://github.com/a199364/A199364_NieWenhao_Norizal_Project2">
-        View Project 2 on GitHub
+           href="https://www.youtube.com/watch?v=HDDHFRU1yeM"
+           target="_blank" rel="noopener noreferrer">
+            Watch Project 1 VSR
         </a>
+
+        <p class="note">
+            Project 1 source repository:
+            link to be added.
+        </p>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="card">
+        <h3>Project 2 - FTSM Navigator</h3>
+
+        <span class="tag">SDG 11</span>
+        <span class="tag">Room Database</span>
+        <span class="tag">Firebase</span>
+        <span class="tag">REST API</span>
+        <span class="tag">Sensor</span>
+
+        <h4>Problem Statement</h4>
+        <p>
+            A basic room navigation application
+            needs persistent data storage,
+            live information and sensor integration.
+        </p>
+
+        <h4>Solution</h4>
+        <p>
+            I expanded FTSM Navigator into
+            a seven-screen Android application
+            with local storage, cloud storage,
+            live weather and motion sensing.
+        </p>
+
+        <h4>Seven Screens</h4>
+        <ol>
+            <li>Map Screen</li>
+            <li>Places Screen</li>
+            <li>Room Details Screen</li>
+            <li>Add Place Screen</li>
+            <li>Saved Places Screen</li>
+            <li>Motion Sensor Screen</li>
+            <li>Campus Weather Screen</li>
+        </ol>
+
+        <h4>Four Technical Features</h4>
+        <ul>
+            <li>
+                <strong>Room Database:</strong>
+                Saves room information locally.
+            </li>
+            <li>
+                <strong>Firebase Firestore:</strong>
+                Uploads saved rooms to cloud storage.
+            </li>
+            <li>
+                <strong>Open-Meteo API:</strong>
+                Fetches live weather data.
+            </li>
+            <li>
+                <strong>Accelerometer:</strong>
+                Displays X, Y and Z acceleration values.
+            </li>
+        </ul>
+
+        <h4>Learning Reflection</h4>
+        <p>
+            I learned how to combine local databases,
+            cloud services, internet APIs and sensors
+            in one Android application.
+        </p>
+
+        <p>
+            I also learned how to solve Gradle
+            dependency and Kotlin compatibility issues.
+        </p>
+
+        <a class="button"
+           href="https://youtu.be/Wt0QM5P3noQ"
+           target="_blank" rel="noopener noreferrer">
+            Watch Project 2 VSR
+        </a>
+
+        <a class="button github"
+           href="https://github.com/a199364/A199364_NieWenhao_Norizal_Project2"
+           target="_blank" rel="noopener noreferrer">
+            View Project 2 GitHub
+        </a>
+
+        <h4>Application Screenshots</h4>
+        <p class="note">
+            Screenshots of the application,
+            sensor, weather API and Firestore
+            can be added here.
+        </p>
     </div>
 </section>
+
+<!-- REFLECTION -->
 
 <section id="reflection">
     <h2>Reflection and Learning Journey</h2>
+
     <div class="card">
-        <p>From Lab 1 to Project 2,
-        I learned how to develop Android apps
-        step by step.</p>
+        <p>
+            In Lab 1, I started by learning
+            basic layouts with Jetpack Compose.
+        </p>
 
-        <p>My biggest challenges were database
-        integration and debugging Gradle errors.</p>
+        <p>
+            In Lab 2 and Lab 3, I learned
+            how to handle user input and
+            improve the application design.
+        </p>
 
-        <p>I improved my skills in Kotlin,
-        Jetpack Compose, Room, Firebase,
-        REST APIs and mobile sensors.</p>
+        <p>
+            In Lab 4 and Project 1, I developed
+            multiple screens with Navigation
+            Compose and ViewModel.
+        </p>
 
-        <p>My project supports SDG 11 by
-        exploring how mobile technology can
-        make campus navigation easier.</p>
+        <p>
+            In Lab 5, I learned how to use
+            Room Database for local data storage.
+        </p>
+
+        <p>
+            Finally, in Project 2, I integrated
+            Firebase, REST APIs and hardware sensors.
+        </p>
+
+        <p>
+            My main challenges were debugging
+            Gradle dependencies, managing databases
+            and understanding data flow.
+        </p>
+
+        <p>
+            This project relates to SDG 11
+            by exploring a mobile solution
+            for easier campus navigation.
+        </p>
     </div>
 </section>
 
-<section>
-    <h2>Skills and Technologies</h2>
+<!-- SKILLS -->
+
+<section id="skills">
+    <h2>Skills and Tech Stack</h2>
+
     <div class="card">
-        <p>Kotlin, Android Studio, Jetpack Compose,
-        Navigation Compose, ViewModel, Room Database,
-        Firebase Firestore, REST API, SensorManager,
-        GitHub.</p>
+        <span class="tag">Kotlin</span>
+        <span class="tag">Android Studio</span>
+        <span class="tag">Jetpack Compose</span>
+        <span class="tag">Material 3</span>
+        <span class="tag">Navigation Compose</span>
+        <span class="tag">ViewModel</span>
+        <span class="tag">Room Database</span>
+        <span class="tag">Firebase Firestore</span>
+        <span class="tag">Firebase Authentication</span>
+        <span class="tag">REST API</span>
+        <span class="tag">SensorManager</span>
+        <span class="tag">GitHub</span>
     </div>
 </section>
 
-<section>
+<!-- REFERENCES -->
+
+<section id="references">
     <h2>Resources and References</h2>
+
     <div class="card">
-        <p>Android Developers Documentation</p>
-        <p>Firebase Documentation</p>
-        <p>Open-Meteo API Documentation</p>
-        <p>AI assistance: ChatGPT was used to help
-        with coding, debugging and explanations.</p>
+        <p>
+            <a href="https://developer.android.com/"
+               target="_blank" rel="noopener noreferrer">
+                Android Developers Documentation
+            </a>
+        </p>
+
+        <p>
+            <a href="https://firebase.google.com/docs"
+               target="_blank" rel="noopener noreferrer">
+                Firebase Documentation
+            </a>
+        </p>
+
+        <p>
+            <a href="https://open-meteo.com/en/docs"
+               target="_blank" rel="noopener noreferrer">
+                Open-Meteo API Documentation
+            </a>
+        </p>
+
+        <p>
+            <strong>AI Acknowledgement:</strong>
+            ChatGPT was used to assist with coding,
+            debugging and understanding Android concepts.
+        </p>
     </div>
 </section>
 
@@ -245,6 +558,7 @@ footer {
 <footer>
     <p>Nie Wenhao | A199364</p>
     <p>Mobile Programming e-Portfolio</p>
+    <p>Universiti Kebangsaan Malaysia</p>
 </footer>
 
 </body>
