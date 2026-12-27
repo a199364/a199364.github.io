@@ -1,705 +1,463 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nie Wenhao | Mobile Programming e-Portfolio</title>
-
-<style>
-* {
-    box-sizing: border-box;
+<title>A199364_NieWenhao_Norizal_Project2 | FTSM Navigator</title>
+<meta name="description" content="Nie Wenhao’s TM2213 Mobile Programming e-Portfolio at UKM. Five Android labs and two projects exploring indoor navigation on campus.">
+<meta name="theme-color" content="#f7faff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231c57ed'/%3E%3Cpath d='M6 15L26 6L17 26L14 17Z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--ink:#102245;--blue:#205bf0;--text:#4a5d78;--line:#dbe4f0;--soft:#f4f8ff;--head:78px}
+*{box-sizing:border-box}
+html{scroll-padding-top:var(--head);scroll-behavior:smooth}
+body,h1,h2,h3,h4,p,dl,dd,figure{margin:0}
+body{font:16px/1.65 'DM Sans',Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+button,a{color:inherit;font:inherit;cursor:pointer;transition:.18s}
+button{padding:0;border:0;background:none}
+a{text-decoration:none}
+a:hover,.quiet:hover{color:var(--blue)}
+:focus-visible{outline:3px solid #ffb600;outline-offset:4px}
+::selection{background:#ffe694;color:var(--ink)}
+.skip{position:fixed;top:-100px;background:#fff;z-index:99;padding:12px}
+.skip:focus{top:0}
+.wrap{width:min(87%,1240px);margin:auto}
+.icon{width:1.2em;height:1.2em;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+header{position:sticky;top:0;z-index:9;background:#fffffffa;border-bottom:1px solid #dce5f4}
+.top,.brand,nav,.github,.actions,.btn,.ext,.links a,footer a,.viewerbar,.viewerbar a,.lablinks{display:flex;align-items:center}
+.top{height:calc(var(--head) - 1px);justify-content:space-between;gap:18px}
+.brand{gap:12px;font-weight:800;letter-spacing:-.05em;font-size:22px;white-space:nowrap}
+nav{gap:clamp(18px,2.2vw,38px);height:100%;font-size:15px;font-weight:600;color:#41516b}
+nav a{position:relative;height:100%;display:flex;align-items:center}
+nav a[aria-current]{color:var(--blue)}
+nav a[aria-current]:after{position:absolute;bottom:14px;height:3px;left:0;right:0;content:"";background:currentColor;border-radius:5px}
+.github{gap:8px;border:1px solid #ced8e8;padding:8px 15px;border-radius:11px;font-size:14px;font-weight:700}
+.github svg:last-child,.links .icon,.ext .icon,footer .icon,#newtab .icon{width:16px;height:16px}
+.menu{display:none}
+#home{background:radial-gradient(ellipse 58% 98% at 78% 45%,#d9eaff 0%,#ecf4ff 55%,transparent 100%),#f7faff;position:relative}
+#home:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#6b93cb1a 1px,transparent 1px),linear-gradient(90deg,#6b93cb1a 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(90deg,transparent 28%,#000 78%)}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;position:relative;min-height:clamp(550px,45vw,673px);padding:34px 0 40px}
+.eyebrow,.label,.lhead .num,.refgrid span{font:700 12px/1.4 'Courier New',monospace;letter-spacing:.115em;text-transform:uppercase;color:#164fcc;display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:"";width:30px;height:3px;border-radius:4px;background:currentColor;flex:none}
+h1,h2,h3,h4{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-weight:800;letter-spacing:-.078em;line-height:.96;font-size:clamp(74px,7.8vw,116px);margin:26px 0 24px}
+em{font-style:normal;color:var(--blue)}
+h1 span{color:#ffb916}
+p,dd{color:var(--text)}
+strong{color:var(--ink)}
+.lede{font-size:clamp(17px,1.41vw,21px);line-height:1.55;max-width:24em;letter-spacing:-.015em}
+.actions{gap:20px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;gap:12px;justify-content:center;font-weight:700;letter-spacing:-.01em;line-height:1.2;padding:16px 22px;border-radius:12px;font-size:15px}
+.btn[data-video] svg{fill:currentColor}
+.primary{background:var(--blue);color:white;box-shadow:0 6px 15px #285df222}
+.primary:hover{color:white;background:#1546c8;transform:translateY(-2px)}
+.secondary{background:#ffffffb0;border:1px solid #c1d0e5;padding:15px 20px;gap:9px}
+.secondary:hover,.github:hover{border-color:var(--blue);background:white}
+.diagram{text-align:center;position:relative;min-width:0;padding-bottom:5px}
+.map{display:block;width:100%;overflow:visible}
+[data-room]{cursor:pointer}
+[data-room]:hover .tile{fill:#bad5ff}
+.float{animation:hovering 4s infinite ease-in-out}
+@keyframes hovering{50%{transform:translateY(-6px)}}
+.diagram figcaption{display:inline-flex;align-items:center;gap:15px;margin-top:0;font-size:14px;font-weight:600;padding:5px 7px;background:#ffffffed;border-radius:24px;box-shadow:0 5px 20px #16498c14;border:1px solid #d7e4f9}
+.diagram b{margin:0 8px;color:#9eafcc}
+.diagram strong{color:var(--blue)}
+.diagram button,#close{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:#f0f5ff;color:var(--blue)}
+.diagram button:hover,#close:hover{color:white;background:var(--blue)}
+.diagram small{display:block;font-size:12px;margin-top:7px;color:#536a89}
+.strip{position:relative;background:white;border-block:1px solid var(--line)}
+.strip dl{display:grid;grid-template-columns:1fr 1.45fr 1.8fr 1fr;padding:29px 0}
+.strip dl div{border-left:1px solid var(--line);padding:0 0 0 3.4vw}
+.strip dl div:first-child{padding:0;border:none}
+.strip dt{display:flex;gap:8px;align-items:center;color:#516581;font-size:14px;font-weight:500}
+.strip dt svg{color:var(--blue);width:19px;height:19px}
+.strip dd{font-size:clamp(15px,1.27vw,19px);letter-spacing:-.025em;font-weight:700;margin-top:4px;color:var(--ink);line-height:1.35}
+.section{padding-block:clamp(70px,7.3vw,112px)}
+h2{font-size:clamp(44px,4.4vw,68px);letter-spacing:-.06em;line-height:1.07;font-weight:700}
+h3{font-size:24px}
+h4{font-size:18px}
+.section .eyebrow{margin-bottom:20px}
+.about,.resources{display:grid;grid-template-columns:41% 52%;gap:7%}
+.about p:not(.eyebrow){font-size:18px}
+.about p+p{margin-top:13px}
+.sdg{margin-top:28px;padding-top:26px;border-top:1px solid var(--line);display:flex;gap:18px;align-items:start}
+.sdg>span{white-space:nowrap;font-weight:800;background:#ffcf55;padding:6px 12px;border-radius:8px;font-size:14px}
+.sdg h3{font-size:19px;margin:5px 0}
+.about .sdg p:not(.eyebrow){font-size:16px}
+.tint{background:var(--soft);border-block:1px solid var(--line)}
+.title{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}
+.title p{max-width:410px}
+.labgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.lab{background:#fff;border:1px solid var(--line);border-radius:20px;padding:21px;display:flex;flex-direction:column;gap:18px}
+.lhead h3{font-size:clamp(18px,1.46vw,22px);margin-top:8px;line-height:1.22}
+.lhead .num:before{content:'LAB'}
+.lhead .num{gap:5px}
+.shot{position:relative;background:#e6efff;display:block;width:100%;overflow:hidden;border-radius:12px}
+.shot img{display:block;width:100%;height:auto}
+.lab .shot:not(.wide){height:310px;background:linear-gradient(141deg,#deeaff,#f1f6ff);padding:13px}
+.lab .shot:not(.wide) img{object-fit:contain;height:100%}
+.shot span{position:absolute;right:9px;bottom:9px;background:#ffffffed;color:#1c3862;border-radius:50%;width:33px;height:33px;display:grid;place-items:center;box-shadow:0 2px 10px #13284926}
+.shot:hover span{background:var(--blue);color:#fff}
+.lab p{font-size:15px;margin-top:10px;line-height:1.57}
+.lablinks{justify-content:space-between;gap:4px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.quiet{padding:0;color:var(--blue);gap:5px;font-size:14px}
+.ext,.links a,footer a,.viewerbar a{gap:6px;font-weight:700;font-size:15px}
+.lablinks .ext{font-size:13px;color:var(--text)}
+.lablinks .ext:hover,.quiet:hover,.ext:hover,.links a:hover{text-decoration:underline;text-underline-offset:4px}
+.lab:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px 4%;align-items:center;padding:30px}
+.lab:last-child .shot{grid-column:2;grid-row:1/4}
+.lab:last-child .lablinks{justify-content:flex-start;gap:26px;margin:0}
+.lab:last-child h3{font-size:28px}
+.lab:last-child p{font-size:16px}
+.case,.features{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7%;padding-block:64px}
+.case+.case{border-top:1px solid var(--line)}
+.case h3,.features h3{font-size:clamp(32px,3vw,48px);letter-spacing:-.05em;margin:14px 0 24px}
+.case h4{margin:22px 0 6px}
+.case .actions{gap:24px}
+.demo{display:flex;align-items:center;justify-content:center;gap:10%;padding:42px 6%;background:linear-gradient(135deg,#eaf3ff,#cfdefa);border-radius:24px}
+.demo .shot{background:#142442;padding:6px;border-radius:22px;box-shadow:0 14px 32px #102e6830}
+.demo .shot img{border-radius:17px}
+.first .shot,.second figure{width:42%;max-width:204px}
+.first b{font-size:20px}
+.first ol{padding:0;list-style:none;counter-reset:screen;margin:16px 0 0}
+.first li{position:relative;padding:10px 0;counter-increment:screen;display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.first li:before{content:counter(screen);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--blue);background:#fff;font-size:13px;z-index:1}
+.first li:not(:last-child):after{content:"";height:100%;position:absolute;left:13px;width:2px;top:50%;background:#acc6f3}
+.second{background:linear-gradient(120deg,#e0edff,#eef2ff);gap:7%}
+.second figcaption,.features figcaption{text-align:center;font-size:14px;color:#425776;font-weight:600;margin-top:18px}
+.features{background:var(--soft);border-radius:24px;padding:48px;gap:5%;grid-template-columns:45% 50%}
+.features h3{font-size:33px}
+.features dl>div{padding:10px 0;border-top:1px solid var(--line)}
+.features dt{display:flex;gap:10px;align-items:center;font-weight:bold}
+.features dt svg,.tools svg{color:var(--blue)}
+.features dd{font-size:15px;margin-left:30px}
+.features .shot{border:1px solid #cdd9ee}
+#reflection,footer{background:#10234a;color:white}
+#reflection em,#reflection .eyebrow{color:#9dc4ff}
+.refgrid,.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin-top:56px}
+.refgrid article{border-top:1px solid #ffffff38;padding-top:22px}
+.refgrid span{color:#ffcc59}
+.refgrid h3,.tools h3{margin:17px 0 12px}
+.refgrid p{color:#d1dcf2}
+.tools{grid-template-columns:repeat(4,1fr);margin-top:44px}
+.tools svg{width:30px;height:30px}
+#resources{border-top:1px solid var(--line)}
+.resources h3{font-size:20px}
+.links{display:flex;gap:8px 22px;flex-wrap:wrap;color:var(--blue);margin:10px 0 26px}
+.resources p{font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;padding:30px 0;font-size:14px;gap:12px}
+footer strong{color:white}
+footer span{color:#c2d4ec}
+footer a:hover{color:#ffcc59}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:fit-content;max-width:min(94vw,1260px);padding:0;border:0;border-radius:16px;box-shadow:0 20px 70px #0004;color:var(--ink)}
+dialog::backdrop{background:#0b173bd9;backdrop-filter:blur(5px)}
+.viewerbar{padding:14px 17px;gap:12px;line-height:1.3;font-size:15px}
+.viewerbar a{margin-left:auto;white-space:nowrap;color:var(--blue);font-size:14px}
+#close{flex:none}
+#media{display:grid;place-items:center;background:var(--soft)}
+#media img{max-width:100%;max-height:72dvh;display:block}
+#media iframe{display:block;width:min(92vw,1100px,125dvh);aspect-ratio:16/9;border:none}
+@media(max-width:1140px){
+.wrap{width:90%}.hero{grid-template-columns:48% 52%}.labgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lhead h3{font-size:22px}
+.strip dl div{padding-left:2.5vw}.case{gap:5%}.features{padding:30px}.first{gap:6%}.first li{gap:7px;font-size:14px}.title p{max-width:340px}
 }
-
-html {
-    scroll-behavior: smooth;
+@media(max-width:960px){
+:root{--head:68px}
+.top .github{margin-left:auto}.menu{display:grid;place-items:center;width:38px;height:38px}
+nav{display:none;position:absolute;top:100%;height:auto;background:white;left:0;right:0;box-shadow:0 16px 22px #10234a16;padding:12px 5% 24px;gap:0}
+nav.open{display:grid;grid-template-columns:1fr 1fr}
+nav a{padding:12px 0}nav a[aria-current]:after{display:none}
+h1{font-size:8vw}.hero{min-height:470px}.intro .btn{padding:14px 16px;font-size:14px}.actions{gap:12px}
+.strip dl{grid-template-columns:1fr 1fr;gap:24px}.strip dl div{border:0;padding:0}
+.about,.resources{grid-template-columns:36% 60%;gap:4%}
+.title{align-items:start;flex-direction:column;gap:20px}.title p{max-width:600px}
+.case,.features{gap:28px;grid-template-columns:1fr}.demo{order:0}.refgrid{grid-template-columns:1fr;gap:30px;margin-top:34px}
+.tools{grid-template-columns:1fr 1fr;gap:32px}.features .shot{max-width:640px;margin:auto}
 }
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #173c68;
-    line-height: 1.65;
+@media(max-width:760px){
+.hero,.about,.resources{grid-template-columns:100%;gap:24px}
+.hero{padding:52px 0 26px}.intro{text-align:center}.intro .eyebrow,.intro .actions{justify-content:center}
+.intro .eyebrow:before{display:none}h1{font-size:clamp(58px,13.7vw,86px);margin:18px 0}.lede{max-width:26em;margin:auto}.diagram{width:min(98%,500px);margin:auto}
+.eyebrow{font-size:11px}.intro .actions{margin-top:25px}
+.strip dl{gap:20px 15px;padding-block:23px}.strip dt{font-size:12px}.strip dd{font-size:15px}
+.strip dl div:nth-child(3){order:4}
+.lab:last-child{display:flex;align-items:stretch;padding:21px;gap:18px}.lab:last-child h3{font-size:22px}
+footer .wrap{flex-wrap:wrap}footer span{width:100%;order:3}
+.about p:not(.eyebrow){font-size:16px}
+h2{font-size:clamp(37px,8.6vw,49px)}
+.section{padding-block:58px}.section .eyebrow{margin-bottom:16px}.case{padding-block:40px}.features{padding:24px}
 }
-
-header {
-    background: #173c68;
-    color: white;
-    text-align: center;
-    padding: 42px 20px;
+@media(max-width:600px){
+.top{gap:10px}.brand{font-size:19px;gap:9px}.brand svg{width:34px}.github{font-size:13px;padding:6px 10px;gap:5px}.github svg:last-child{display:none}
+.labgrid,.tools{grid-template-columns:minmax(0,1fr)}.lab .shot:not(.wide){height:370px}
+.diagram figcaption{font-size:13px;gap:9px}.title{margin-bottom:30px}.tools{gap:23px;margin-top:28px}.tools>div{padding:0 0 0 46px;position:relative}.tools svg{position:absolute;left:0}.tools h3{margin:0 0 6px;font-size:20px}
+.demo{padding:26px 4%}.first li{font-size:12px;padding:7px 0}.first b{font-size:16px}
+.second figcaption,.features figcaption{font-size:12px}.second figure{width:45%}.demo .shot{padding:4px;border-radius:15px}.demo .shot img{border-radius:12px}
+.viewerbar{padding:10px;font-size:13px;gap:8px}.viewerbar a{font-size:12px}
+.sdg{flex-direction:column;gap:8px}.features h3{font-size:27px}.intro .btn{gap:7px}.case .actions{gap:16px}
 }
-
-header h1 {
-    margin: 0 0 10px;
+@media(max-width:390px){
+.btn,.intro .btn{font-size:13px;padding:13px 10px}.actions{gap:7px}.ext{font-size:13px}.hero{padding-top:34px}.strip dd{font-size:14px}
 }
-
-header p {
-    margin: 6px 0;
-}
-
-nav {
-    background: #2b9ed8;
-    padding: 14px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    display: inline-block;
-    margin: 5px 12px;
-}
-
-main {
-    max-width: 950px;
-    margin: auto;
-    padding: 22px;
-}
-
-section {
-    margin: 30px 0;
-}
-
-h2 {
-    border-bottom: 3px solid #f2c317;
-    padding-bottom: 9px;
-}
-
-.card {
-    background: white;
-    padding: 24px;
-    margin: 17px 0;
-    border-radius: 15px;
-    box-shadow: 0 2px 10px #00000012;
-}
-
-.card h3 {
-    margin-top: 0;
-}
-
-a {
-    color: #168bcc;
-    overflow-wrap: anywhere;
-}
-
-.button {
-    display: inline-block;
-    padding: 10px 16px;
-    margin: 7px 8px 7px 0;
-    border-radius: 9px;
-    background: #2b9ed8;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.button:hover {
-    background: #173c68;
-}
-
-.button.github {
-    background: #173c68;
-}
-
-.tag {
-    display: inline-block;
-    padding: 4px 10px;
-    margin: 3px;
-    background: #e4f2fa;
-    border-radius: 20px;
-    font-size: 13px;
-}
-
-.screenshot {
-    display: block;
-    max-width: 100%;
-    max-height: 520px;
-    width: auto;
-    height: auto;
-    margin: 18px auto 8px;
-    border-radius: 12px;
-    border: 1px solid #e3e8ed;
-    object-fit: contain;
-}
-
-.image-gallery {
-    display: grid;
-    grid-template-columns: repeat(
-        auto-fit, minmax(210px, 1fr)
-    );
-    gap: 16px;
-    margin-top: 18px;
-}
-
-.image-gallery figure {
-    margin: 0;
-    text-align: center;
-}
-
-.image-gallery img {
-    width: 100%;
-    max-height: 350px;
-    object-fit: contain;
-    border-radius: 12px;
-    border: 1px solid #e3e8ed;
-}
-
-figcaption {
-    color: #66788b;
-    font-size: 13px;
-    margin-top: 6px;
-}
-
-.note {
-    color: #66788b;
-    font-size: 14px;
-}
-
-footer {
-    background: #173c68;
-    color: white;
-    text-align: center;
-    padding: 25px;
-}
-
-@media (max-width: 600px) {
-    main {
-        padding: 15px;
-    }
-
-    .card {
-        padding: 18px;
-    }
-
-    nav a {
-        margin: 5px 8px;
-    }
-}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.brand span{font-size:15px;color:#556581;letter-spacing:-.02em;font-weight:500;border-left:1px solid #d2daea;padding-left:13px}
+@media(max-width:1190px){.brand span{display:none}}
+@media(min-width:1141px) and (max-width:1350px){.lhead h3{font-size:18px}.lab{padding:16px}.labgrid{gap:14px}}
+@media(min-width:761px) and (max-width:840px){.intro .actions{gap:9px}.intro .btn{font-size:13px;padding:14px 12px}}
+@media(max-width:500px){.strip dl{grid-template-columns:40% auto}.strip dd{line-height:1.45}}
+@media(min-width:961px) and (max-width:1100px){nav{gap:16px;font-size:14px}.brand{font-size:20px}.github{padding:7px 10px}}
+@media print{header,.menu,.diagram button,footer a,.skip,.shot span{display:none}body{font-size:11pt}.wrap{width:96%}.hero{min-height:0}h1{font-size:55pt}.section,.case{padding-block:22px}.lab,.case,.features,.refgrid article,.tools div{break-inside:avoid}.labgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lab .shot:not(.wide){height:220px}#reflection,footer{background:white;color:var(--ink)}#reflection p,#reflection em,footer strong,footer span{color:var(--text)}}
 </style>
 </head>
-
 <body>
-
+<a href="#main" class="skip">Skip to content</a>
 <header>
-    <h1>Nie Wenhao</h1>
-    <p>A199364 | Mobile Programming e-Portfolio</p>
-    <p>Instructor: Dr. Norizal</p>
-    <p>Universiti Kebangsaan Malaysia</p>
-    <p>SDG 11 - Sustainable Cities and Communities</p>
+ <div class="wrap top">
+  <a href="#home" class="brand"><svg width="39" height="39" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#215bf3"/><path d="M7 18 33 7 21 33 18 21Z" fill="white"/><path d="M18 21 33 7 21 33Z" fill="#9dc9ff"/><circle cx="11" cy="29" r="3" fill="#ffcb34"/></svg>Nie Wenhao<span>e-Portfolio</span></a>
+  <nav id="nav" aria-label="Portfolio sections"><a href="#home" aria-current="location">Home</a><a href="#about">About</a><a href="#labs">Labs</a><a href="#projects">Projects</a><a href="#reflection">Reflection</a><a href="#skills">Skills</a><a href="#resources">Resources</a></nav>
+  <a class="github" href="https://github.com/a199364" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 22v-4q0-2 1-2c-4 0-7-2-7-6 0-2 1-3 2-4q-1-2 0-4l4 2q3-1 6 0l4-2q1 2 0 4c1 1 2 2 2 4 0 4-3 6-7 6q1 0 1 2v4M9 20c-6 2-5-3-8-3"/></svg> GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <button class="menu" aria-label="Toggle navigation" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></svg></button>
+ </div>
 </header>
-
-<nav>
-    <a href="#about">About</a>
-    <a href="#labs">Labs</a>
-    <a href="#projects">Projects</a>
-    <a href="#reflection">Reflection</a>
-    <a href="#skills">Skills</a>
-</nav>
-
-<main>
-
-<!-- ABOUT ME -->
-
-<section id="about">
-<h2>About Me</h2>
-
-<div class="card">
-    <p>
-        I am a student learning Android application
-        development using Kotlin and Jetpack Compose.
-    </p>
-
-    <p>
-        My learning goal is to develop useful
-        mobile applications with databases,
-        internet APIs and hardware sensors.
-    </p>
-
-    <p>
-        My chosen theme is SDG 11,
-        Sustainable Cities and Communities.
-        I developed FTSM Navigator to help
-        students find rooms and access campus information.
-    </p>
-</div>
+<main id="main">
+<section id="home">
+ <div class="wrap hero">
+  <div class="intro">
+   <p class="eyebrow">TM2213 &nbsp; / &nbsp; Mobile Programming</p>
+   <h1>FTSM<br><em>Navigator<span>.</span></em></h1>
+   <p class="lede">An Android app to help students find rooms, save places and check the weather on UKM’s Bangi campus.</p>
+   <div class="actions"><a href="#project2" class="btn primary">Explore Project 2 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a><a class="btn secondary" href="https://youtu.be/Wt0QM5P3noQ" target="_blank" rel="noopener noreferrer" data-video="Wt0QM5P3noQ" data-name="Project 2 VSR"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Watch demo</a></div>
+  </div>
+  <figure class="diagram">
+   <svg viewBox="0 0 610 502" role="img" aria-label="Illustrative isometric floor plan of a campus building with four rooms" class="map">
+    <defs>
+     <filter id="soft" x="-40%" y="-50%" width="180%" height="220%"><feGaussianBlur stdDeviation="13"/></filter>
+     <linearGradient id="red" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ff9160"/><stop offset=".48" stop-color="#ff523e"/><stop offset="1" stop-color="#ec253b"/></linearGradient>
+     <path id="pinShape" d="M0 0C-5-6-34-37-34-57a34 34 0 0 1 68 0C34-37 5-6 0 0Z"/>
+    </defs>
+    <g stroke="#aac6ec" stroke-width="1" fill="none" opacity=".85">
+     <path d="M10 253 387 71M203 495 606 301M228 89 608 272M22 217 491 443" stroke-dasharray="4 6"/>
+     <path d="M68 117h16m-8-8v16M538 400h16m-8-8v16M81 387h16m-8-8v16M532 126h16m-8-8v16"/>
+    </g>
+    <g transform="translate(0 -32)"><g id="model"></g><g id="route" pointer-events="none"></g>
+    <g id="pin" pointer-events="none"><g class="float">
+     <use href="#pinShape" fill="#ca2435" transform="translate(4 -1)"/><use href="#pinShape" fill="url(#red)"/>
+     <circle cy="-57" r="14" fill="#ce2834"/><circle cx="1" cy="-55" r="13.5" fill="white"/>
+     <path d="M-26-62q3-16 20-21" stroke="#ffb497" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </g></g></g>
+   </svg>
+   <figcaption><button id="prevRoom" aria-label="Previous room"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button><span aria-live="polite">Block A <b>/</b> <strong id="roomName">Room 02</strong></span><button id="nextRoom" aria-label="Next room"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></figcaption>
+   <small>Illustrative floor plan</small>
+  </figure>
+ </div>
+ <div class="strip"><dl class="wrap">
+  <div><dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16q2 0 2 2v12q0 2-2 2H4q-2 0-2-2V6q0-2 2-2ZM10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-5 6q3-5 6 0m3-7h5m-5 5h3"/></svg> Matric No.</dt><dd>A199364</dd></div>
+  <div><dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 9 12 4l11 5-11 5L1 9Zm5 3v5q6 5 12 0v-5m4-2v7"/></svg> Programme</dt><dd>Information Technology</dd></div>
+  <div><dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 9h20L12 3 2 9ZM5 12v6m5-6v6m4-6v6m5-6v6M2 21h20"/></svg> University</dt><dd>Universiti Kebangsaan Malaysia</dd></div>
+  <div><dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 7l11-5 11 5-11 5L1 7Zm1 5 10 5 10-5M2 17l10 5 10-5"/></svg> Instructor</dt><dd>Dr. Norizal</dd></div>
+ </dl></div>
 </section>
-
-<!-- LAB ASSIGNMENTS -->
-
-<section id="labs">
-<h2>Lab Assignments</h2>
-
-<!-- LAB 1 -->
-
-<div class="card">
-    <h3>Lab 1 - Basic Layout</h3>
-
-    <p>
-        I created the basic FTSM Navigator interface
-        using Jetpack Compose.
-    </p>
-
-    <p>
-        <strong>Reflection:</strong>
-        I learned how Row, Column, Box and Text
-        work together in Android UI development.
-    </p>
-
-    <img
-        src="images/lab1.png"
-        alt="Lab 1 Basic Layout"
-        class="screenshot"
-        loading="lazy">
-
-    <a class="button"
-       href="https://youtu.be/L8piia68qHw"
-       target="_blank"
-       rel="noopener noreferrer">
-        Watch Lab 1 VSR
-    </a>
-</div>
-
-<!-- LAB 2 -->
-
-<div class="card">
-    <h3>Lab 2 - Interaction and State</h3>
-
-    <p>
-        I added user input and room search
-        functionality to FTSM Navigator.
-    </p>
-
-    <p>
-        <strong>Reflection:</strong>
-        I learned how remember and mutableStateOf
-        can update the UI when values change.
-    </p>
-
-    <img
-        src="images/lab2.png"
-        alt="Lab 2 Room Search"
-        class="screenshot"
-        loading="lazy">
-
-    <a class="button"
-       href="https://youtu.be/ERnkQbipQ9E"
-       target="_blank"
-       rel="noopener noreferrer">
-        Watch Lab 2 VSR
-    </a>
-</div>
-
-<!-- LAB 3 -->
-
-<div class="card">
-    <h3>Lab 3 - Material Design</h3>
-
-    <p>
-        I improved my app with Material Design 3,
-        cards, custom colors and animations.
-    </p>
-
-    <p>
-        <strong>Reflection:</strong>
-        I learned how themes and animations
-        improve the user experience.
-    </p>
-
-    <img
-        src="images/lab3.png"
-        alt="Lab 3 Material Design"
-        class="screenshot"
-        loading="lazy">
-
-    <a class="button"
-       href="https://youtu.be/rEoZSoobbTk"
-       target="_blank"
-       rel="noopener noreferrer">
-        Watch Lab 3 VSR
-    </a>
-</div>
-
-<!-- LAB 4 -->
-
-<div class="card">
-    <h3>Lab 4 - Navigation and ViewModel</h3>
-
-    <p>
-        I created multiple screens using
-        Navigation Compose and ViewModel.
-    </p>
-
-    <p>
-        <strong>Reflection:</strong>
-        I learned how to navigate between screens
-        and manage shared room data.
-    </p>
-
-    <img
-        src="images/lab4.png"
-        alt="Lab 4 Room Details Screen"
-        class="screenshot"
-        loading="lazy">
-
-    <a class="button"
-       href="https://youtu.be/z_kzwPM_GiE"
-       target="_blank"
-       rel="noopener noreferrer">
-        Watch Lab 4 VSR
-    </a>
-</div>
-
-<!-- LAB 5 -->
-
-<div class="card">
-    <h3>Lab 5 - Room Database</h3>
-
-    <p>
-        I integrated Room Database to store
-        room information locally.
-    </p>
-
-    <p>
-        I used RoomEntity, RoomDao,
-        RoomRepository and RoomViewModel.
-    </p>
-
-    <p>
-        <strong>Reflection:</strong>
-        I learned how to save data permanently
-        and check records using Database Inspector.
-    </p>
-
-    <img
-        src="images/lab5.png"
-        alt="Lab 5 Room Database and Database Inspector"
-        class="screenshot"
-        loading="lazy">
-
-    <a class="button"
-       href="https://youtu.be/jrp8mzP_MMw"
-       target="_blank"
-       rel="noopener noreferrer">
-        Watch Lab 5 VSR
-    </a>
-</div>
-
+<section id="about" class="wrap section about">
+ <div><p class="eyebrow">About me</p><h2>Building for <em>my campus.</em></h2></div>
+ <div><p>I’m Nie Wenhao, an Information Technology student at UKM. I wanted to answer a question I could picture a new student asking on the way to class. <strong>Which block and floor is my room on?</strong></p>
+ <p>My goal in Mobile Programming was to take a single Kotlin screen and turn it into an app that remembers places, reads an online service and responds to phone movement.</p>
+ <div class="sdg"><span>SDG 11</span><div><h3>Sustainable Cities and Communities</h3><p>Making room information easier to find can help students and visitors navigate unfamiliar campus buildings.</p></div></div></div>
 </section>
-
-<!-- PROJECT SUBMISSIONS -->
-
-<section id="projects">
-<h2>Project Submissions</h2>
-
-<!-- PROJECT 1 -->
-
-<div class="card">
-    <h3>Project 1 - FTSM Navigator</h3>
-
-    <span class="tag">SDG 11</span>
-    <span class="tag">Jetpack Compose</span>
-    <span class="tag">Navigation</span>
-
-    <h4>Problem Statement</h4>
-
-    <p>
-        Students may have difficulty finding
-        rooms inside FTSM buildings.
-    </p>
-
-    <h4>Solution</h4>
-
-    <p>
-        I developed an indoor map prototype
-        that helps students search for rooms
-        and view room information.
-    </p>
-
-    <h4>Main Features</h4>
-
-    <ul>
-        <li>Map Screen</li>
-        <li>Places Screen</li>
-        <li>Room Details Screen</li>
-        <li>Add Place Screen</li>
-        <li>Saved Places Screen</li>
-    </ul>
-
-    <img
-        src="images/project1.png"
-        alt="Project 1 FTSM Navigator Map"
-        class="screenshot"
-        loading="lazy">
-
-    <p>
-        <strong>Reflection:</strong>
-        I learned how to connect multiple screens
-        and share data using ViewModel.
-    </p>
-
-    <a class="button"
-       href="https://www.youtube.com/watch?v=HDDHFRU1yeM"
-       target="_blank"
-       rel="noopener noreferrer">
-        Watch Project 1 VSR
-    </a>
-
-
-<a class="button github"
-   href="https://github.com/a199364/A199364_NieWenhao_Norizal_Project1"
-   target="_blank"
-   rel="noopener noreferrer">
-    View Project 1 GitHub
-</a>
-
-</div>
-
-<!-- PROJECT 2 -->
-
-<div class="card">
-    <h3>Project 2 - FTSM Navigator</h3>
-
-    <span class="tag">SDG 11</span>
-    <span class="tag">Room Database</span>
-    <span class="tag">Firebase</span>
-    <span class="tag">REST API</span>
-    <span class="tag">Sensor</span>
-
-    <h4>Problem Statement</h4>
-
-    <p>
-        A basic indoor navigation application
-        needs persistent storage, live information
-        and hardware integration.
-    </p>
-
-    <h4>Solution</h4>
-
-    <p>
-        I expanded FTSM Navigator into a
-        seven-screen Android application
-        with local storage, cloud storage,
-        live weather and motion sensing.
-    </p>
-
-    <h4>Seven Screens</h4>
-
-    <ol>
-        <li>Map Screen</li>
-        <li>Places Screen</li>
-        <li>Room Details Screen</li>
-        <li>Add Place Screen</li>
-        <li>Saved Places Screen</li>
-        <li>Motion Sensor Screen</li>
-        <li>Campus Weather Screen</li>
-    </ol>
-
-    <h4>Four Technical Features</h4>
-
-    <ul>
-        <li>
-            <strong>Room Database:</strong>
-            Saves room information locally.
-        </li>
-        <li>
-            <strong>Firebase Firestore:</strong>
-            Uploads room data to the cloud.
-        </li>
-        <li>
-            <strong>Open-Meteo REST API:</strong>
-            Fetches live weather information.
-        </li>
-        <li>
-            <strong>Accelerometer:</strong>
-            Reads X, Y and Z acceleration values.
-        </li>
-    </ul>
-
-    <h4>Application Screenshots</h4>
-
-    <div class="image-gallery">
-
-        <figure>
-            <img
-                src="images/project2.png"
-                alt="Campus Weather API Screen"
-                loading="lazy">
-            <figcaption>
-                Campus Weather - REST API
-            </figcaption>
-        </figure>
-
-        <figure>
-            <img
-                src="images/sensor.png"
-                alt="Motion Sensor Screen"
-                loading="lazy">
-            <figcaption>
-                Motion Sensor - Accelerometer
-            </figcaption>
-        </figure>
-
-        <figure>
-            <img
-                src="images/firebase.png"
-                alt="Firebase Firestore Cloud Data"
-                loading="lazy">
-            <figcaption>
-                Firebase Firestore - Cloud Storage
-            </figcaption>
-        </figure>
-
-    </div>
-
-    <h4>Learning Reflection</h4>
-
-    <p>
-        I learned how to combine local databases,
-        Firebase cloud storage, REST APIs and
-        hardware sensors in one application.
-    </p>
-
-    <p>
-        I also improved my debugging skills
-        when solving Gradle and Kotlin
-        compatibility problems.
-    </p>
-
-    <a class="button"
-       href="https://youtu.be/Wt0QM5P3noQ"
-       target="_blank"
-       rel="noopener noreferrer">
-        Watch Project 2 VSR
-    </a>
-
-    <a class="button github"
-       href="https://github.com/a199364/A199364_NieWenhao_Norizal_Project2"
-       target="_blank"
-       rel="noopener noreferrer">
-        View Project 2 GitHub
-    </a>
-</div>
-
+<section id="labs" class="tint"><div class="wrap section">
+ <p class="eyebrow">Lab assignments</p><div class="title"><h2>Five labs, <em>one app.</em></h2><p>Each lab adds a feature to FTSM Navigator. Open a screenshot for a closer look or watch the recording.</p></div>
+ <div class="labgrid"><article class="lab" id="lab1"><div class="lhead"><span class="num">01</span><h3>UI layout</h3></div>
+ <button type="button" class="shot " aria-label="Enlarge Sample floor plan with four rooms" data-title="Sample floor plan with four rooms"><img src="images/lab1.png" alt="Sample floor plan with four rooms" loading="lazy"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M7 10h8m-4-4v8"/></svg></span></button>
+ <div class="labbody"><h4>The first floor plan</h4><p>I used Row and Column to arrange the building and floor controls. A Box held the sample rooms around a central corridor.</p><p><strong>Reflection.</strong> I learned to group the controls above the map so someone could check the block and floor before looking for a room.</p></div>
+ <div class="lablinks"><a class="btn quiet" href="https://youtu.be/L8piia68qHw" target="_blank" rel="noopener noreferrer" data-video="L8piia68qHw" data-name="Lab 1 VSR"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Lab 1 VSR</a><a class="ext " href="https://youtu.be/L8piia68qHw" target="_blank" rel="noopener noreferrer">YouTube <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article class="lab" id="lab2"><div class="lhead"><span class="num">02</span><h3>Interaction &amp; state</h3></div>
+ <button type="button" class="shot " aria-label="Enlarge Room 01 search result" data-title="Room 01 search result"><img src="images/lab2.png" alt="Room 01 search result" loading="lazy"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M7 10h8m-4-4v8"/></svg></span></button>
+ <div class="labbody"><h4>Finding Room 01</h4><p>I connected the search field to Compose state with remember and mutableStateOf. Searching for Room 01 displays Block A and Ground Floor.</p><p><strong>Reflection.</strong> The text I was typing and the result of my last search were two different values. Keeping them separate made the Search button predictable.</p></div>
+ <div class="lablinks"><a class="btn quiet" href="https://youtu.be/ERnkQbipQ9E" target="_blank" rel="noopener noreferrer" data-video="ERnkQbipQ9E" data-name="Lab 2 VSR"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Lab 2 VSR</a><a class="ext " href="https://youtu.be/ERnkQbipQ9E" target="_blank" rel="noopener noreferrer">YouTube <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article class="lab" id="lab3"><div class="lhead"><span class="num">03</span><h3>Material Design 3</h3></div>
+ <button type="button" class="shot " aria-label="Enlarge Expanded Material 3 search card" data-title="Expanded Material 3 search card"><img src="images/lab3.png" alt="Expanded Material 3 search card" loading="lazy"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M7 10h8m-4-4v8"/></svg></span></button>
+ <div class="labbody"><h4>A clearer search result</h4><p>I used UKM blue, red and yellow to distinguish the header, search action and selected floor. The result card expands with animateContentSize().</p><p><strong>Reflection.</strong> Putting the room location on the first line meant I could hide the extra details without hiding the answer.</p></div>
+ <div class="lablinks"><a class="btn quiet" href="https://youtu.be/rEoZSoobbTk" target="_blank" rel="noopener noreferrer" data-video="rEoZSoobbTk" data-name="Lab 3 VSR"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Lab 3 VSR</a><a class="ext " href="https://youtu.be/rEoZSoobbTk" target="_blank" rel="noopener noreferrer">YouTube <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article class="lab" id="lab4"><div class="lhead"><span class="num">04</span><h3>Navigation &amp; ViewModel</h3></div>
+ <button type="button" class="shot " aria-label="Enlarge Room Details for Block A" data-title="Room Details for Block A"><img src="images/lab4.png" alt="Room Details for Block A" loading="lazy"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M7 10h8m-4-4v8"/></svg></span></button>
+ <div class="labbody"><h4>Keeping the selected room</h4><p>I used Navigation Compose to open Room Details. A shared ViewModel holds the room selected on the previous screen.</p><p><strong>Reflection.</strong> I rotated the emulator while viewing a room. Seeing the same selection after rotation helped me understand what the ViewModel keeps.</p></div>
+ <div class="lablinks"><a class="btn quiet" href="https://youtu.be/z_kzwPM_GiE" target="_blank" rel="noopener noreferrer" data-video="z_kzwPM_GiE" data-name="Lab 4 VSR"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Lab 4 VSR</a><a class="ext " href="https://youtu.be/z_kzwPM_GiE" target="_blank" rel="noopener noreferrer">YouTube <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article><article class="lab" id="lab5"><div class="lhead"><span class="num">05</span><h3>Room Database</h3></div>
+ <button type="button" class="shot wide" aria-label="Enlarge Saved Places and the Room database in Android Studio" data-title="Saved Places and the Room database in Android Studio"><img src="images/lab5.png" alt="Saved Places and the Room database in Android Studio" loading="lazy"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M7 10h8m-4-4v8"/></svg></span></button>
+ <div class="labbody"><h4>Saving a place offline</h4><p>I used RoomEntity, RoomDao, RoomRepository and RoomViewModel to save places on the device. I checked Rooms 05 and 06 in Database Inspector.</p><p><strong>Reflection.</strong> Closing the app and opening it again was a better test of storage than rotating the screen. My saved rooms were still there.</p></div>
+ <div class="lablinks"><a class="btn quiet" href="https://youtu.be/jrp8mzP_MMw" target="_blank" rel="noopener noreferrer" data-video="jrp8mzP_MMw" data-name="Lab 5 VSR"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Lab 5 VSR</a><a class="ext " href="https://youtu.be/jrp8mzP_MMw" target="_blank" rel="noopener noreferrer">YouTube <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></article></div>
+</div></section>
+<section id="projects" class="wrap section">
+ <p class="eyebrow">Project submissions</p><h2>FTSM Navigator <em>in practice.</em></h2>
+ <article id="project1" class="case">
+ <div><div class="label">Project 01 &nbsp; / &nbsp; 5 screens</div><h3>Finding a room</h3>
+ <h4>Problem</h4><p>A room number alone doesn’t tell a new student which building to enter or which floor to visit.</p>
+ <h4>Solution</h4><p>I connected a sample floor plan to a directory. A student can search for Room 01, check its block and floor, then return to the map. The prototype also lets students add their own places.</p>
+ <h4>What I learned</h4><p>Both the map and the directory can open the same details screen. Keeping the selected room in one ViewModel meant that both paths showed the same information.</p>
+ <div class="actions"><a class="btn primary" href="https://www.youtube.com/watch?v=HDDHFRU1yeM" target="_blank" rel="noopener noreferrer" data-video="HDDHFRU1yeM" data-name="Project 1 VSR"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Play Project 1 VSR</a> <a class="ext " href="https://github.com/a199364/A199364_NieWenhao_Norizal_Project1" target="_blank" rel="noopener noreferrer">GitHub source <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </div>
+ <div class="demo first"><button type="button" class="shot project1" aria-label="Enlarge Map, search and building selection" data-title="Map, search and building selection"><img src="images/project1.png" alt="Map, search and building selection" loading="lazy"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M7 10h8m-4-4v8"/></svg></span></button><div><b>Screen flow</b><ol><li>Map</li><li>Places</li><li>Room Details</li><li>Add Place</li><li>Saved Places</li></ol></div></div>
+ </article>
+ <article id="project2" class="case">
+ <div><div class="label">Project 02 &nbsp; / &nbsp; 7 screens</div><h3>Beyond the map</h3>
+ <h4>Problem</h4><p>A place saved only in memory disappears when the app closes. Students walking between blocks may also want to check the weather before heading outside.</p>
+ <h4>Solution</h4><p>I kept the five screens from Project 1 and added <strong>Campus Weather</strong> and <strong>Motion Sensor</strong>. The app stores places locally, supports cloud uploads and reads data from the phone and the web.</p>
+ <h4>What I learned</h4><p>A weather reading needs a time so I can judge how recent it is. The accelerometer changes as I tilt the phone. Showing the three axes alongside the motion status made those changes easier to interpret.</p>
+ <div class="actions"><a class="btn primary" href="https://youtu.be/Wt0QM5P3noQ" target="_blank" rel="noopener noreferrer" data-video="Wt0QM5P3noQ" data-name="Project 2 VSR"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>Play Project 2 VSR</a> <a class="ext " href="https://github.com/a199364/A199364_NieWenhao_Norizal_Project2" target="_blank" rel="noopener noreferrer">GitHub source <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ </div>
+ <div class="demo second"><figure><button type="button" class="shot project2" aria-label="Enlarge Campus Weather from Open-Meteo" data-title="Campus Weather from Open-Meteo"><img src="images/project2.png" alt="Campus Weather from Open-Meteo" loading="lazy"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M7 10h8m-4-4v8"/></svg></span></button><figcaption>Campus Weather</figcaption></figure><figure><button type="button" class="shot sensor" aria-label="Enlarge Motion Sensor showing three acceleration values" data-title="Motion Sensor showing three acceleration values"><img src="images/sensor.png" alt="Motion Sensor showing three acceleration values" loading="lazy"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M7 10h8m-4-4v8"/></svg></span></button><figcaption>Motion Sensor</figcaption></figure></div>
+ </article>
+ <div class="features">
+  <div><p class="eyebrow">Project 2 technology</p><h3>Where the data comes from</h3>
+   <dl><div><dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5C20 1 4 1 4 5s16 4 16 0ZM4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg> Room</dt><dd>Stores saved places on the device for offline access.</dd></div><div><dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-10 6 6 0 0 1 12 2 4 4 0 0 1 0 8Z"/></svg> Cloud Firestore</dt><dd>Stores uploaded room records in the cloud.</dd></div><div><dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg> Open-Meteo API</dt><dd>Provides temperature, humidity and wind speed for Bangi.</dd></div><div><dt><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg> Accelerometer</dt><dd>Reads acceleration along the X, Y and Z axes.</dd></div></dl>
+  </div>
+  <figure><button type="button" class="shot firebase" aria-label="Enlarge A saved room in Cloud Firestore" data-title="A saved room in Cloud Firestore"><img src="images/firebase.png" alt="A saved room in Cloud Firestore" loading="lazy"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6M7 10h8m-4-4v8"/></svg></span></button><figcaption>Cloud Firestore &nbsp; / &nbsp; Room 16, Block F, Floor 1</figcaption></figure>
+ </div>
 </section>
-
-<!-- LEARNING JOURNEY -->
-
-<section id="reflection">
-<h2>Reflection and Learning Journey</h2>
-
-<div class="card">
-
-    <p>
-        In Lab 1, I learned the basics
-        of Jetpack Compose layouts.
-    </p>
-
-    <p>
-        In Lab 2 and Lab 3, I added user
-        interaction and improved the UI design.
-    </p>
-
-    <p>
-        In Lab 4 and Project 1, I learned
-        how to use Navigation Compose and ViewModel.
-    </p>
-
-    <p>
-        In Lab 5, I integrated Room Database
-        for local data storage.
-    </p>
-
-    <p>
-        Finally, in Project 2, I added Firebase,
-        a REST API and an accelerometer sensor.
-    </p>
-
-    <p>
-        My main challenges included Gradle errors,
-        database integration and data management.
-    </p>
-
-    <p>
-        My project explores how mobile technology
-        can support SDG 11 by making campus
-        navigation more accessible.
-    </p>
-
-</div>
+<section id="reflection"><div class="wrap section">
+ <p class="eyebrow">Learning reflection</p><h2>What I learned <em>along the way.</em></h2>
+ <div class="refgrid"><article><span>01</span><h3>How long should data last?</h3><p>In Lab 2, I needed a search term to stay on screen while I typed. In Lab 4, a room had to survive rotation. In Lab 5, it had to survive closing the app. These three tests helped me decide when to use Compose state, a ViewModel or Room.</p></article>
+ <article><span>02</span><h3>Reading a build error</h3><p>When Gradle reported eleven errors, several pointed to the same SDK mismatch. I checked the Java version for Gradle separately from the AndroidX dependencies. Now I look for the first incompatible version before changing my Kotlin code.</p></article>
+ <article><span>03</span><h3>What would make it useful?</h3><p>The prototype shows how a room search could help a first-time visitor. The map is illustrative. My next step would be to check room locations against FTSM floor plans and test whether a new student can find a classroom without asking for directions.</p></article></div>
+</div></section>
+<section id="skills" class="wrap section"><p class="eyebrow">Skills &amp; tech stack</p><h2>Tools behind <em>the app.</em></h2>
+ <div class="tools"><div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 7l11-5 11 5-11 5L1 7Zm1 5 10 5 10-5M2 17l10 5 10-5"/></svg><h3>Interface</h3><p>Kotlin, Jetpack Compose, Material Design 3</p></div><div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 5C20 1 4 1 4 5s16 4 16 0ZM4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><h3>State &amp; storage</h3><p>Navigation Compose, ViewModel, Room Database</p></div><div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 1-10 6 6 0 0 1 12 2 4 4 0 0 1 0 8Z"/></svg><h3>Cloud &amp; web</h3><p>Firebase Authentication, Cloud Firestore, Open-Meteo REST API</p></div><div><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg><h3>Devices &amp; testing</h3><p>SensorManager, Android Studio, Database Inspector, GitHub</p></div></div>
 </section>
-
-<!-- SKILLS -->
-
-<section id="skills">
-<h2>Skills and Tech Stack</h2>
-
-<div class="card">
-
-    <span class="tag">Kotlin</span>
-    <span class="tag">Android Studio</span>
-    <span class="tag">Jetpack Compose</span>
-    <span class="tag">Material Design 3</span>
-    <span class="tag">Navigation Compose</span>
-    <span class="tag">ViewModel</span>
-    <span class="tag">Room Database</span>
-    <span class="tag">Firebase Firestore</span>
-    <span class="tag">Firebase Authentication</span>
-    <span class="tag">REST API</span>
-    <span class="tag">SensorManager</span>
-    <span class="tag">GitHub</span>
-
-</div>
+<section id="resources" class="wrap section"><p class="eyebrow">Resources &amp; references</p>
+ <div class="resources"><h2>Course files <em>&amp; links.</em></h2><div>
+ <h3>Coursework</h3><div class="links"><a href="#labs">Labs 1–5 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a><a href="https://github.com/a199364/A199364_NieWenhao_Norizal_Project1" target="_blank" rel="noopener">Project 1 GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://github.com/a199364/A199364_NieWenhao_Norizal_Project2" target="_blank" rel="noopener">Project 2 GitHub <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ <h3>Documentation</h3><div class="links"><a href="https://developer.android.com/" target="_blank" rel="noopener">Android Developers <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://firebase.google.com/docs" target="_blank" rel="noopener">Firebase <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+ <p><strong>AI acknowledgement.</strong> I used ChatGPT to understand Android concepts, revise Kotlin code, troubleshoot build errors and help draft the text and layout of this portfolio.</p>
+ </div></div>
 </section>
-
-<!-- REFERENCES -->
-
-<section id="references">
-<h2>Resources and References</h2>
-
-<div class="card">
-
-    <p>
-        <a href="https://developer.android.com/"
-           target="_blank"
-           rel="noopener noreferrer">
-            Android Developers Documentation
-        </a>
-    </p>
-
-    <p>
-        <a href="https://firebase.google.com/docs"
-           target="_blank"
-           rel="noopener noreferrer">
-            Firebase Documentation
-        </a>
-    </p>
-
-    <p>
-        <a href="https://open-meteo.com/en/docs"
-           target="_blank"
-           rel="noopener noreferrer">
-            Open-Meteo API Documentation
-        </a>
-    </p>
-
-    <p>
-        <strong>AI Acknowledgement:</strong>
-        ChatGPT was used to assist with coding,
-        debugging and learning Android concepts.
-    </p>
-
-</div>
-</section>
-
 </main>
+<footer><div class="wrap"><strong>Nie Wenhao &nbsp; / &nbsp; A199364</strong><span>TM2213 · Mobile Programming e-Portfolio</span><a href="#home">Back to top <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div></footer>
+<dialog id="viewer" aria-labelledby="caption"><div class="viewerbar"><strong id="caption"></strong><a id="newtab" rel="noopener" target="_blank">Open original <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a><button aria-label="Close viewer" id="close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="media"></div></dialog>
+<script>
+// An illustrative four-room block. This diagram is separate from the Android screenshots.
+(()=>{
+const model=document.querySelector('#model');
+const pos=(x,y,z=0)=>[275+(x-y)*1.12,115+(x+y)*.54-z].map(v=>Math.round(v*10)/10).join(',');
+const surface=(x,y,w,d,z)=>[pos(x,y,z),pos(x+w,y,z),pos(x+w,y+d,z),pos(x,y+d,z)].join(' ');
+const poly=(points,fill,attr='')=>'<polygon points="'+points+'" fill="'+fill+'" '+attr+'/>';
+const line=(d,c,w=1,a='')=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+a+'/>';
+const ellipse=(x,y,z,rx,ry,c,attr='')=>'<ellipse cx="'+pos(x,y,z).replace(',','" cy="')+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'" '+attr+'/>';
+const base=['#f5faff','#94b7f5','#658ddd'], white=['#fff','#c0d5fa','#86a9ec'], blue=['#578bfc','#2f66ed','#1744bb'];
+function box(x,y,w,d,z,h,c=white,stroke='',shadow=false){
+ let a=pos(x,y+d,z+h),b=pos(x+w,y+d,z+h),e=pos(x+w,y,z+h),f=pos(x+w,y+d,z);
+ return (shadow?poly(surface(x+3,y+2,w+1,d+2,z),'#294eb7','opacity=".14"'):'')+
+ '<g stroke-linejoin="round" stroke="'+(stroke||c[1])+'" stroke-width=".65">'+
+ poly([a,b,f,pos(x,y+d,z)].join(' '),c[1])+poly([b,e,pos(x+w,y,z),f].join(' '),c[2])+poly(surface(x,y,w,d,z+h),c[0])+'</g>'
+}
+function floor(offset){
+ let g='<g transform="translate(0 '+offset+')">';
+ g+=poly(surface(-3,-3,286,226,-16),'#2453b6','filter="url(#soft)" opacity=".24"');
+ g+=box(-3,-3,286,226,-15,12,offset?['#cbdeff','#85aff7','#527fe1']:base);
+ g+=box(-3,-3,286,226,-3,3,white);
+ for(let x=0;x<280;x+=20)g+=line('M'+pos(x,0)+'L'+pos(x,220),'#d7e6fc',.75);
+ for(let y=0;y<220;y+=20)g+=line('M'+pos(0,y)+'L'+pos(280,y),'#d7e6fc',.75);
+ if(offset){
+ for(let x of [0,82,172,270])for(let y of [0,130])g+=box(x,y,7,90,0,15,base);
+ for(let y of [0,85,130,213])for(let x of [0,98,194])g+=box(x,y,79,7,0,15,base);
+ g+=poly(surface(-3,-3,286,226,0),'#4176db','opacity=".18"');
+ }
+ return g+'</g>'
+}
+function plant(x,y){
+ let p=ellipse(x+2,y+1,0,11,5,'#244cab33')+box(x-4,y-4,8,8,0,10,white);
+ for(let i=0;i<7;i++)p+=ellipse(x,y,17,4.3,11,['#005c92','#12b5a7','#1799a1','#03827f','#63ddd0','#2bc7bb','#2ba39d'][i],'transform="rotate('+(-65+i*20)+' '+pos(x,y,10)+')"');
+ return p
+}
+function desk(x,y){
+ let s=box(x+2,y+1,25,10,0,8,white,'',true)+box(x,y,29,13,8,2,white);
+ for(let i of [4,18])s+=box(x+i,y+14,8,7,0,6,blue,'',true)+box(x+i,y+20,8,2,6,5,blue);
+ return s
+}
+function room(x,y,n){
+ const far=y===0;
+ let s='<g data-room="'+n+'">'+poly(surface(x,y,136,88,0),'#d9e8ff','class="tile"');
+ s+=far?box(x,y,136,5,0,32,white,'',true):box(x,y,94,5,0,27,white,'',true)+box(x+122,y,14,5,0,27,white,'',true);
+ s+=box(x,y,5,88,0,32,white,'',true);
+ for(let i of (far?[12,46,80]:[12,46]))s+=box(x+i,y+5,30,1,10,17,['#fff','#68a4fb','#638bd9']);
+ if(far){
+ s+=box(x+5,y+14,1,55,9,18,['#f8feff','#b0cbff','#395a9f']);
+ for(let a of [18,58])for(let b of [14,47])s+=desk(x+a,y+b);
+ s+=plant(x+120,y+16)
+ }else if(n===3){
+ s+=plant(x+16,y+18);
+ for(let a of [28,69])for(let b of [17,49])s+=desk(x+a,y+b);
+ s+=box(x+117,y+48,11,25,0,22,base,'',true)
+ }else{
+ s+=plant(x+18,y+19);
+ for(let a of [43,63,83,103])s+=box(x+a,y+21,11,10,0,8,blue);
+ s+=box(x+34,y+32,87,23,0,9,white,'',true)+box(x+31,y+30,93,27,9,3,white);
+ for(let a of [43,63,83,103])s+=box(x+a,y+59,11,10,0,8,blue,'',true)+box(x+a,y+67,11,2,8,6,blue);
+ }
+ if(far)s+=box(x,y+83,94,5,0,18)+box(x+122,y+83,14,5,0,18);
+ else s+=box(x,y+83,136,5,0,15);
+ s+=box(x+131,y+5,5,83,0,far?22:15);
+ return s+'</g>'
+}
+let scene='';
+for(let [x,y] of [[-3,-3],[283,-3],[283,223],[-3,223]])scene+=line('M'+pos(x,y,58)+'v196','#85a4d3',1,'stroke-dasharray="4 6"');
+scene+=floor(98)+floor(49)+floor(0)+room(0,0,1)+room(144,0,2)+room(0,132,3)+room(144,132,4);
+scene+=ellipse(13,110,1,19,10,'#3077ff44')+ellipse(13,110,3,10,6,'#135aff','stroke="white" stroke-width="3"');
+model.innerHTML=scene;
+const pin=document.querySelector('#pin'),track=document.querySelector('#route');
+let current=1;
+function select(n){
+ current=(n+4)%4;
+ const x=(current%2)*144+108,y=current<2?57:173;
+ let path='M'+pos(24,110)+' L'+pos(x-10,110)+' Q'+pos(x,110)+' '+pos(x,current<2?100:120)+' L'+pos(x,y);
+ track.innerHTML=line(path,'white',9)+line(path,'#145bff',5.5,'stroke-dasharray="8 8" stroke-linecap="round"')+ellipse(x,y,1,18,9,'#e2413744')+ellipse(x,y,1,10,5,'#ff503a','stroke="white" stroke-width="2"');
+ pin.setAttribute('transform','translate('+pos(x,y,6)+')');
+ model.querySelectorAll('.tile').forEach((t,i)=>t.setAttribute('fill',i===current?'#ffe095':'#dbeaff'));
+ document.querySelector('#roomName').textContent='Room 0'+(current+1);
+}
+select(1);
+document.querySelector('#prevRoom').onclick=()=>select(current-1);
+document.querySelector('#nextRoom').onclick=()=>select(current+1);
+model.querySelectorAll('[data-room]').forEach((r,i)=>r.onclick=()=>select(i));
+})();
 
-<footer>
-    <p>Nie Wenhao | A199364</p>
-    <p>Mobile Programming e-Portfolio</p>
-    <p>Universiti Kebangsaan Malaysia</p>
-</footer>
+const nav=document.querySelector('nav'),toggle=document.querySelector('.menu');
+function menu(open){nav.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))}
+toggle.onclick=()=>menu(!nav.classList.contains('open'));
+document.addEventListener('click',e=>{if(!toggle.contains(e.target))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const links=Array.from(nav.querySelectorAll('a'));
+const sections=links.map(link=>document.querySelector(link.hash));
+let last=-1;
+function progress(){
+ let i=sections.reduce((v,s,i)=>s.getBoundingClientRect().top<=115?i:v,0);
+ if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-5)i=links.length-1;
+ if(i!==last){links.forEach(a=>a.removeAttribute('aria-current'));links[i].setAttribute('aria-current','location');last=i}
+}
+addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();
+const viewer=document.querySelector('#viewer'),stage=document.querySelector('#media'),external=document.querySelector('#newtab');
+function show(node,title,url,label){
+ document.querySelector('#caption').textContent=title;
+ external.href=url;
+ external.firstChild.textContent=label+' ';
+ stage.replaceChildren(node);
+ viewer.showModal();
+}
+document.querySelectorAll('.shot').forEach(b=>b.onclick=()=>{
+ const img=b.querySelector('img').cloneNode();
+ img.loading='eager';
+ show(img,b.dataset.title,img.src,'Full size');
+});
+document.querySelectorAll('[data-video]').forEach(a=>a.addEventListener('click',e=>{
+ if(!viewer.showModal||location.protocol==='file:'||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+ e.preventDefault();
+ const frame=document.createElement('iframe');
+ frame.src='https://www.youtube-nocookie.com/embed/'+a.dataset.video+'?autoplay=1&rel=0';
+ frame.title=a.dataset.name;frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ show(frame,a.dataset.name,a.href,'Open on YouTube');
+}));
+document.querySelector('#close').onclick=()=>viewer.close();
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+viewer.addEventListener('close',()=>stage.replaceChildren());
 
+</script>
 </body>
 </html>
